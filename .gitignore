@@ -2,3 +2,6 @@
 *.key
 *.tmp
 output/
+sample_auth.log
+*.log
+_pycache_/
