@@ -1,4 +1,3 @@
-import argparse
 import json
 import random
 import sys
@@ -18,7 +17,7 @@ def read_json_file(filename):
         print(f"Error loading {filename}: {e}")
         sys.exit(1)
 
-def create_sample_log(output_file="sample_auth.log"):
+def create_sample_log():
     users = read_json_file("test_users.json")
 
     log_lines = []
@@ -39,19 +38,10 @@ def create_sample_log(output_file="sample_auth.log"):
             line = f"{timestamp} [LOGIN_FAILED] User: {username} | IP: {ip}"
             log_lines.append(line)
 
-    with open(output_file, "w", encoding="utf-8") as f:
+    with open("sample_auth.log", "w", encoding="utf-8") as f:
         f.write("\n".join(log_lines) + "\n")
 
-    print(f"Generated {len(log_lines)} log lines in '{output_file}'!")
+    print(f"Generated {len(log_lines)} log lines in 'sample_auth.log'!")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Generate sample authentication logs."
-    )
-    parser.add_argument(
-        "--output",
-        default="sample_auth.log",
-        help="Choose output filename (default: sample_auth.log)"
-    )
-    args = parser.parse_args()
-    create_sample_log(args.output)
+    create_sample_log()
