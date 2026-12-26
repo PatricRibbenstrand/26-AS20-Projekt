@@ -55,15 +55,12 @@ def create_sample_log():
                     
                 else:
                     log_lines.append(f"{timestamp} [LOGIN_FAILED] User: {username} | IP: {ip}")
-                
-
     #Saves all generated log lines to sample:auth.log.
     with open("sample_auth.log", "w", encoding="utf-8") as f:
         f.write("\n".join(log_lines) + "\n")
 
-    print (f"Generated {len(log_lines)} log lines in 'sample_auth.log'!")
+    print(f"Generated {len(log_lines)} log lines in 'sample_auth.log'!")
 
 #Runs the script when executed.
 if __name__ == "__main__":
     create_sample_log()
-
