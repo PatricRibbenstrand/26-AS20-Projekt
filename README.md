@@ -15,11 +15,31 @@ Kontrollerad testmiljö.Då testerna genomförs i en isolerad miljö utan riktig
 -**OS**: Rekommenderas att köras i Linux-miljö, men fungerar på alla OS med Python 3 stöd
 -**Python-version**: Python 3.8 eller nyare (kontrollera med `python3 --version`)
 
-## Körning 
+## Körning
+
+Standardkörning:
 ```bash
-git checkout feat/mvp
-git pull origin feat/mvp
 python3 generate_logs.py
+```
+Loggfilen sparas som `sample_auth.log` om inget annat filnamn anges.
 
-Verifiera att skriptet exekveras utan felmeddelanden och att terminal bekräftar att loggrader skapats i `sample_auth.log`.
+### Flaggor
 
+| Flagga | Beskrivning |
+|---|---|
+| `--help` | Visar instruktioner för hur skriptet används. |
+| `--output` | Anger ett eget namn på loggfilen. |
+
+Visa hjälp:
+```bash
+python3 generate_logs.py --help
+```
+
+Generera en loggfil med eget filnamn:
+```bash
+python3 generate_logs.py --output custom.log
+```
+
+Använd gärna filändelsen `.log` så att loggfilen ignoreras av Git.
+
+Observera att en befintlig fil med samma namn skrivs över vid körning. Välj därför filnamn med omsorg.
