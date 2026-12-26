@@ -3,7 +3,9 @@
     {"username": "lisa", "ip": "10.0.0.2"},
     {"username": "alice", "ip": "10.0.0.3"},
     {"username": "adam", "ip": "10.0.0.4"},
-    {"username": "admin", "ip": "192.168.1.1"},
-    {"username": "attacker1", "ip": "45.33.32.0"},
-    {"username": "attacker2", "ip": "45.33.31.1"}
+    {"username": "clara", "ip": "10.0.0.6"},
+    {"username": "root", "ip": "45.33.32.0"},
+    {"username": "admin", "ip": "45.33.31.1"},
+    {"username": "administrator", "ip": "45.33.31.2"},
+    {"username": "guest", "ip": "10.0.0.5"}
 ]
