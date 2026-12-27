@@ -16,13 +16,15 @@ Följande terminalkommandon ska användas för att exekvera och varifiera ändri
 
 ```bash
 #Generera syntetiska loggar
-`python3 generate_logs.py
+`python3 generate_logs.py`
 
 # Analysera loggfilen
 `python3 log_analyzer.py`
 
 # Kör hela kedjan i följd:
 `python3 generate_logs.py && python3 log_analyzer.py`
+
+```
 
 ## Kodstandard och riktlinjer
 **Språk och beroenden**: Python 3. Inga externa tunga tredjepartsbibliotek får läggas till utan godkännande
