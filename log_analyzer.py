@@ -4,7 +4,6 @@ import sys
 import os
 from collections import Counter
 
-
 def analyze_log(file_path):
 	if not os.path.isfile(file_path):
 		print(f"Error: Log file '{file_path}' does not exist.", file=sys.stderr)
@@ -14,6 +13,8 @@ def analyze_log(file_path):
 	success_count = 0
 	failed_count = 0
 	event_counter = Counter()
+	success_per_entity = Counter()
+	failed_per_entity = Counter()
 
 	try:
 		with open(file_path, "r", encoding="utf-8") as f:
@@ -28,7 +29,6 @@ def analyze_log(file_path):
 				if "[LOGIN_SUCCESS]" in line:
 					status = "SUCCESS"
 					success_count += 1
-				
 
 				elif "[LOGIN_FAILED]" in line:
 					status = "FAILED"
@@ -46,13 +46,19 @@ def analyze_log(file_path):
 						ip_address = part
 				
 				event_counter[(username, ip_address, status)] += 1
-				
-				
+				entity = (username, ip_address)
+				if status == "SUCCESS":
+					success_per_entity[entity] += 1
+				elif status == "FAILED":
+					failed_per_entity[entity] += 1
+						
 		return {
 			"total": total_lines,
 			"success": success_count,
 			"failed": failed_count,
-			"events": event_counter.most_common()
+			"events": event_counter.most_common(),
+			"success_per_entity": success_per_entity,
+			"failed_per_entity": failed_per_entity
 		}
 
 	except Exception as e:
@@ -78,6 +84,22 @@ def main():
 
 	else:
 		report_lines.append("No failed login attempts found.")
+
+	report_lines.append("-------------------- Completely Failed Logins -------------------")
+	
+	failed_entities = results ["failed_per_entity"]
+	success_entities = results ["success_per_entity"]
+
+	completely_failed = [
+		(user, ip, count)
+		for (user, ip), count in failed_entities.items()
+		if success_entities.get((user, ip), 0) == 0]
+
+	if completely_failed:
+		for user, ip, count in completely_failed:
+			report_lines.append(f" - User: {user:<12} | IP: {ip:<15} | Failed Attempts: {count}")
+	else:
+		report_lines.append("No completely failed login attempts found.")
 
 	report_lines.append("=============================================================")
 
