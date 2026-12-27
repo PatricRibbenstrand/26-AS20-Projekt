@@ -93,7 +93,7 @@ def main():
 	completely_failed = [
 		(user, ip, count)
 		for (user, ip), count in failed_entities.items()
-		if success_entities.get((user, ip), 0) == 0]
+		if success_entities.get((user, ip), 0) == 0 and count >= 5]
 
 	if completely_failed:
 		for user, ip, count in completely_failed:
