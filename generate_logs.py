@@ -37,7 +37,7 @@ def create_sample_log():
         if username.lower() in target_accounts:
 
         #Generates failed attempt log lines with timestamps incremented by a range of 2 to 10 seconds.
-            for _ in range(random.randint(5, 10)):
+            for _ in range(5):
                 base_time += timedelta(seconds=random.randint(2, 10))
                 timestamp = base_time.strftime("%Y-%m-%d %H:%M:%S")
                 line = f"{timestamp} [LOGIN_FAILED] User: {username} | IP: {ip}"
