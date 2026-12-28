@@ -2,7 +2,14 @@
 
 import sys
 import os
+import argparse
 from collections import Counter
+
+def parse_arguments():
+	parser = argparse.ArgumentParser(description="Analyze authentication logs for failed login attempts.")
+	parser.add_argument("-f", "--file", default="sample_auth.log", help="Path to the log file (default: sample_auth.log)")
+
+	return parser.parse_args()
 
 def analyze_log(file_path):
 	if not os.path.isfile(file_path):
@@ -66,12 +73,12 @@ def analyze_log(file_path):
 		sys.exit(1)
 
 def main():
-	log_files = "sample_auth.log"
-	results = analyze_log(log_files)
+	args = parse_arguments()
+	results = analyze_log(args.file)
 
 	report_lines = [
 		"=================== Log Analysis Report ===================",
-		f"Analyzed Log File: {log_files}",
+		f"Analyzed Log File: {args.file}",
 		f"Total Log Lines: {results['total']}",
 		f"Successful Logins: {results['success']}",
 		f"Failed Logins: {results['failed']}",
