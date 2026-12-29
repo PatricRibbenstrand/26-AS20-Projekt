@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 
 import sys
+import platform
 import os
 import argparse
 from collections import Counter
 
+def check_environment():
+	if sys.version_info < (3, 6):
+		print("Error: Python 3.6 or higher is required.", file=sys.stderr)
+		sys.exit(1)
+	
+	if platform.system() not in ["Linux", "Darwin", "Windows"]:
+		print(f"Error: Unsupported operating system '{platform.system()}'.")
+		sys.exit(1)
+    
 def parse_arguments():
 	parser = argparse.ArgumentParser(description="Analyze authentication logs for failed login attempts.")
 	parser.add_argument("-f", "--file", default="sample_auth.log", help="Path to the log file (default: sample_auth.log)")
@@ -73,8 +83,10 @@ def analyze_log(file_path):
 		sys.exit(1)
 
 def main():
+	check_environment()
 	args = parse_arguments()
 	results = analyze_log(args.file)
+
 
 	report_lines = [
 		"=================== Log Analysis Report ===================",
