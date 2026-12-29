@@ -3,6 +3,7 @@
 import sys
 import platform
 import os
+import argparse
 from collections import Counter
 
 def check_environment():
@@ -13,6 +14,12 @@ def check_environment():
 	if platform.system() not in ["Linux", "Darwin", "Windows"]:
 		print(f"Error: Unsupported operating system '{platform.system()}'.")
 		sys.exit(1)
+    
+def parse_arguments():
+	parser = argparse.ArgumentParser(description="Analyze authentication logs for failed login attempts.")
+	parser.add_argument("-f", "--file", default="sample_auth.log", help="Path to the log file (default: sample_auth.log)")
+
+	return parser.parse_args()
 
 def analyze_log(file_path):
 	if not os.path.isfile(file_path):
@@ -77,13 +84,13 @@ def analyze_log(file_path):
 
 def main():
 	check_environment()
+	args = parse_arguments()
+	results = analyze_log(args.file)
 
-	log_files = "sample_auth.log"
-	results = analyze_log(log_files)
 
 	report_lines = [
 		"=================== Log Analysis Report ===================",
-		f"Analyzed Log File: {log_files}",
+		f"Analyzed Log File: {args.file}",
 		f"Total Log Lines: {results['total']}",
 		f"Successful Logins: {results['success']}",
 		f"Failed Logins: {results['failed']}",
