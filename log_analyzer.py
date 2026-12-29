@@ -6,6 +6,10 @@ import os
 import argparse
 from collections import Counter
 
+# Minimum number of failed attempts without any success to flag an entity.
+FAILED_ATTEMPT_THRESHOLD = 5
+UNKNOWN_VALUE = "UNKNOWN"
+
 def check_environment():
 	if sys.version_info < (3, 6):
 		print("Error: Python 3.6 or higher is required.", file=sys.stderr)
@@ -32,6 +36,10 @@ def analyze_log(file_path):
 	event_counter = Counter()
 	success_per_entity = Counter()
 	failed_per_entity = Counter()
+	success_per_user = Counter()
+	failed_per_user = Counter()
+	success_per_ip = Counter()
+	failed_per_ip = Counter()
 
 	try:
 		with open(file_path, "r", encoding="utf-8") as f:
@@ -66,8 +74,12 @@ def analyze_log(file_path):
 				entity = (username, ip_address)
 				if status == "SUCCESS":
 					success_per_entity[entity] += 1
+					success_per_user[username] += 1
+					success_per_ip[ip_address] += 1
 				elif status == "FAILED":
 					failed_per_entity[entity] += 1
+					failed_per_user[username] += 1
+					failed_per_ip[ip_address] += 1
 						
 		return {
 			"total": total_lines,
@@ -75,12 +87,26 @@ def analyze_log(file_path):
 			"failed": failed_count,
 			"events": event_counter.most_common(),
 			"success_per_entity": success_per_entity,
-			"failed_per_entity": failed_per_entity
+			"failed_per_entity": failed_per_entity,
+			"success_per_user": success_per_user,
+			"failed_per_user": failed_per_user,
+			"success_per_ip": success_per_ip,
+			"failed_per_ip": failed_per_ip
 		}
 
 	except Exception as e:
 		print(f"Error reading log file: {e}", file=sys.stderr)
 		sys.exit(1)
+
+def find_suspicious_entities(failed_counter, success_counter, ignore_unknown=False):
+	# Flag entities with at least FAILED_ATTEMPT_THRESHOLD failures and zero successes.
+	return [
+		(entity, count)
+		for entity, count in failed_counter.items()
+		if (not ignore_unknown or entity != UNKNOWN_VALUE)
+		and success_counter.get(entity, 0) == 0
+		and count >= FAILED_ATTEMPT_THRESHOLD
+	]
 
 def main():
 	check_environment()
@@ -99,7 +125,9 @@ def main():
 
 	if results['events']:
 		for (user, ip, status), count in results['events']:
-			report_lines.append(f" - User: {user:<12} | IP: {ip:<15} | Status: {status:<7} | Count: {count}")
+			# Unknown status occurs when a line does not match the expected log format.
+			status_label = status if status is not None else UNKNOWN_VALUE
+			report_lines.append(f" - User: {user:<12} | IP: {ip:<15} | Status: {status_label:<7} | Count: {count}")
 
 	else:
 		report_lines.append("No failed login attempts found.")
@@ -111,14 +139,34 @@ def main():
 
 	completely_failed = [
 		(user, ip, count)
-		for (user, ip), count in failed_entities.items()
-		if success_entities.get((user, ip), 0) == 0 and count >= 5]
+		for (user, ip), count in find_suspicious_entities(failed_entities, success_entities)
+	]
 
 	if completely_failed:
 		for user, ip, count in completely_failed:
 			report_lines.append(f" - User: {user:<12} | IP: {ip:<15} | Failed Attempts: {count}")
 	else:
 		report_lines.append("No completely failed login attempts found.")
+
+	report_lines.append("-------------------- Suspicious Accounts -------------------")
+	suspicious_users = find_suspicious_entities(
+		results["failed_per_user"], results["success_per_user"], ignore_unknown=True
+	)
+	if suspicious_users:
+		for user, count in suspicious_users:
+			report_lines.append(f" - User: {user:<12} | Failed Attempts: {count}")
+	else:
+		report_lines.append("No suspicious accounts found.")
+
+	report_lines.append("-------------------- Suspicious IP Addresses -------------------")
+	suspicious_ips = find_suspicious_entities(
+		results["failed_per_ip"], results["success_per_ip"], ignore_unknown=True
+	)
+	if suspicious_ips:
+		for ip_address, count in suspicious_ips:
+			report_lines.append(f" - IP: {ip_address:<15} | Failed Attempts: {count}")
+	else:
+		report_lines.append("No suspicious IP addresses found.")
 
 	report_lines.append("=============================================================")
 
