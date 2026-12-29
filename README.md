@@ -18,23 +18,24 @@ Projektet består av två skript som arbetar tillsammans:
 - **Verifiering:** Testat och verifierat på samtliga tre operativsystem
 
 ### Installation & körning
+
+### Klona repot
 ```bash
-# Klona repot
 git clone https://github.com/PatricRibbenstrand/26-AS20-Projekt
 ```
 ```bash
 cd 26-AS20-Projekt
 ```
 
-# Generera testlogg i `generate_logs.py`
+### Generera testlogg i `generate_logs.py`
 ```bash
 python3 generate_logs.py
 ```
-# Analysera den genererade loggfilen i `log_analyzer.py`
+### Analysera den genererade loggfilen i `log_analyzer.py`
 ```bash
 python3 log_analyzer.py
 ```
-# Skapar loggfilen och kör analysskriptet
+### Skapar loggfilen och kör analysskriptet
 ``` bash
 python3 generate_logs.py && python3 log_analyzer.py
 ```
@@ -64,10 +65,10 @@ Observera att en befintlig fil med samma namn skrivs över vid körning. Välj d
 
 ### Flaggor för `log_analyzer.py`
 
- 36 |Flagga | Kortform | Beskrivning |
- 37 |---|---|---|
- 38 | `--help` | `-h` | Visar hjälpinformation och tillgängliga flaggor. |
- 39 | `--file` | `-f` | Sökväg till loggfilen som ska analyseras. |
+ |Flagga | Kortform | Beskrivning |
+ |---|---|---|
+ | `--help` | `-h` | Visar hjälpinformation och tillgängliga flaggor. | 
+ |`--file` | `-f` | Sökväg till loggfilen som ska analyseras. |
 
 **Visa hjälp:**
 ```bash
