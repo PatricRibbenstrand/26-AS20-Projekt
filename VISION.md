@@ -9,7 +9,7 @@ Målet med detta projekt är att skapa ett enkelt och automatiserat verktyg för
 ## Målbild för projektet
 Målbild är att bygga en första fungerande version uppdelade på två Python-skript
 * `generate_logs.py` som skapar en syntetisk loggfil (`sample_auth.log`) baserat på användare i `test_users.json`. 
-* `log_analyzer.py\` som läser loggfilen, sammanställer statistik och flaggar konton med 5 eller fler misslyckade försök direkt i terminalen.
+* `log_analyzer.py` som läser loggfilen, sammanställer statistik och flaggar konton med 5 eller fler misslyckade försök direkt i terminalen.
 
 ## Långsiktig vision
 Den långsiktiga visionen är att verktyget i framtiden ska fungera som en komplett och automatisk säkerhetsagent i skarpa Linux-miljöer, som i realtid upptäcker intrångsförsök och skyddar servrar utan att det krävs manuell övervakning.

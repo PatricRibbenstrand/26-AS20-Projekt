@@ -71,7 +71,7 @@ def main():
         description="Generate sample authentication logs."
     )
     parser.add_argument(
-        "--output",
+        "-o", "--output",
         default="sample_auth.log",
         help="Choose output filename (default: sample_auth.log)"
     )
