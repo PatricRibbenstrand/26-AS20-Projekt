@@ -1,46 +1,84 @@
-#Logganalysator för detektering av misslyckade inloggningar´.
+# Logganalysator för detektering av misslyckade inloggningar.
 
 ## Syfte med projektet
 Syftet med detta skript är att skapa ett automatiserat säkerhetsverktyg i Python som analyserar autentiseringsloggar och identifierar misstänkta inloggningsförsök. När en IP-adress uppnår ett inställt maxantal på 5 misslyckade  inloggningsförsök flaggas IP-adressen.
 
+Projektet består av två skript som arbetar tillsammans:
+- `generate_logs.py`: Skapar testloggar utifrån `test_users.json`
+- `log_analyzer.py`: Analyserar loggfilen rad för rad och sammanställer rapporten i terminalen.
+
+
 ## Flödesschema
+![Flödesschema över skriptets logik](Flödesschema.projekt.png)
 
 ## Systemkrav, installation & användning
 ### Systemkrav
-- OS: Linux
-- Python 3.11 eller nyare
+- **OS:** Linux, macOS eller Windows (valideras i koden)
+- **Python-version:** 3.6 eller nyare
+- **Verifiering:** Testat och verifierat på samtliga tre operativsystem
 
 ### Installation & körning
 ```bash
 # Klona repot
 git clone https://github.com/PatricRibbenstrand/26-AS20-Projekt
+```
+```bash
 cd 26-AS20-Projekt
-
-# Generera testdata
-`python3 generate_logs.py`
-
-# Analysera loggfilen
-`python3 log_analyzer.py
-
-## Flaggor 
-
-|Flagga | Beskrivning |
-|---|---|
-| `--help` | Visar instruktioner för hur skriptet används. |
-| `--output` | Anger ett eget namn på loggfilen. |
-
-Visa hjälp:
-```bash
-python3 generate_logs.py --help
 ```
 
-Generera en loggfil med eget filnamn:
+# Generera testlogg i `generate_logs.py`
 ```bash
-python3 generate_logs.py --output custom.log
+python3 generate_logs.py
+```
+# Analysera den genererade loggfilen i `log_analyzer.py`
+```bash
+python3 log_analyzer.py
+```
+# Skapar loggfilen och kör analysskriptet
+``` bash
+python3 generate_logs.py && python3 log_analyzer.py
 ```
 
+## Flaggor
+Båda skripten använder `argparse`
+
+### Flaggor för `generate_logs.py`
+
+|Flagga | Kortform | Beskrivning |
+|---|---|---|
+| `--help` | `-h` | Visar hjälpinformation och tillgängliga flaggor. |
+| `--output` | `-o` | Anger ett eget namn på loggfilen. |
+
+**Visa hjälp:**
+```bash
+python3 generate_logs.py -h
+```
+
+**Generera en loggfil med eget filnamn:**
+```bash
+python3 generate_logs.py -o custom.log
+```
 Använd gärna filändelsen `.log` så att loggfilen ignoreras av Git.
 
 Observera att en befintlig fil med samma namn skrivs över vid körning. Välj därför filnamn med omsorg.
 
-## Skärmdump på skriptet
+### Flaggor för `log_analyzer.py`
+
+ 36 |Flagga | Kortform | Beskrivning |
+ 37 |---|---|---|
+ 38 | `--help` | `-h` | Visar hjälpinformation och tillgängliga flaggor. |
+ 39 | `--file` | `-f` | Sökväg till loggfilen som ska analyseras. |
+
+**Visa hjälp:**
+```bash
+python3 log_analyzer.py -h
+```
+
+**Analysera en specifik loggfil:**
+```bash
+python3 log_analyzer.py -f custom.log
+```
+
+## Demostration av skriptet
+![Demostration av loggenerering och logganalys](demo.gif)
+
