@@ -1,7 +1,7 @@
 # Logganalysator för detektering av misslyckade inloggningar.
 
 ## Syfte med projektet
-Syftet med detta skript är att skapa ett automatiserat säkerhetsverktyg i Python som analyserar autentiseringsloggar och identifierar misstänkta inloggningsförsök. När en IP-adress uppnår ett inställt maxantal på 5 misslyckade  inloggningsförsök flaggas IP-adressen.
+Syftet med detta skript är att skapa ett automatiserat säkerhetsverktyg i Python som analyserar autentiseringsloggar och identifierar misstänkta inloggningsförsök. När ett konto eller IP-adress uppnår ett inställt maxantal på 5 misslyckade inloggningsförsök flaggas entiteten.
 
 Projektet består av två skript som arbetar tillsammans:
 - `generate_logs.py`: Skapar testloggar utifrån `test_users.json`
@@ -65,10 +65,10 @@ Observera att en befintlig fil med samma namn skrivs över vid körning. Välj d
 
 ### Flaggor för `log_analyzer.py`
 
- |Flagga | Kortform | Beskrivning |
- |---|---|---|
- | `--help` | `-h` | Visar hjälpinformation och tillgängliga flaggor. | 
- |`--file` | `-f` | Sökväg till loggfilen som ska analyseras. |
+|Flagga | Kortform | Beskrivning |
+|---|---|---|
+| `--help` | `-h` | Visar hjälpinformation och tillgängliga flaggor. | 
+|`--file` | `-f` | Sökväg till loggfilen som ska analyseras. |
 
 **Visa hjälp:**
 ```bash
@@ -80,6 +80,6 @@ python3 log_analyzer.py -h
 python3 log_analyzer.py -f custom.log
 ```
 
-## Demostration av skriptet
-![Demostration av loggenerering och logganalys](demo.gif)
+## Demo av skriptet
+![Demo av test_user.json, loggenerering och logganalys](demo.gif)
 
